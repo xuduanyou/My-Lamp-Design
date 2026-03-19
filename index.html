@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dome Table Lamp — Lamp 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F9F8F6;
+      --bg-white: #FFFFFF;
+      --accent: #2D1A16;
+      --accent-hover: #3d2520;
+      --text-dark: #2D1A16;
+      --text-muted: #5c4a45;
+      --border: #e5e2de;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-cream);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+    }
+
+    .nav-main {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-main a {
+      color: var(--text-dark);
+      text-decoration: none;
+    }
+
+    .nav-main a:hover {
+      opacity: 0.7;
+    }
+
+    .nav-utility {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .nav-utility a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .nav-utility a:hover {
+      color: var(--text-dark);
+    }
+
+    /* Split layout */
+    .split-layout {
+      display: flex;
+      min-height: 100vh;
+      padding-top: 60px;
+    }
+
+    .product-info {
+      flex: 0 0 50%;
+      background: var(--bg-white);
+      display: flex;
+      flex-direction: column;
+      padding: 3rem 3.5rem 4rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .product-image {
+      flex: 1;
+      background: var(--bg-cream);
+      min-height: 60vh;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Product content */
+    .intro-line {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .product-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin: auto 0 3rem;
+    }
+
+    /* Config options */
+    .config-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .config-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .config-row:hover {
+      opacity: 0.8;
+    }
+
+    .config-row select {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--text-dark);
+      cursor: pointer;
+      appearance: none;
+      padding-right: 1.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232D1A16' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right center;
+    }
+
+    .config-row select:focus {
+      outline: none;
+    }
+
+    .meta-info {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Purchase row */
+    .purchase-row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 2rem;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100px;
+      padding: 0 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      font-size: 0.9rem;
+    }
+
+    .quantity-control button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text-dark);
+      padding: 0.5rem;
+      line-height: 1;
+    }
+
+    .quantity-control button:hover {
+      opacity: 0.6;
+    }
+
+    .add-to-cart {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-to-cart:hover {
+      background: var(--accent-hover);
+    }
+
+    .add-to-cart .price {
+      font-weight: 400;
+    }
+
+    /* Footer links */
+    .product-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .product-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .product-links a:hover {
+      color: var(--text-dark);
+    }
+
+    .product-links a::before {
+      content: "→ ";
+      opacity: 0.5;
+    }
+
+    /* Cookie banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--accent);
+      color: white;
+      padding: 0.75rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      z-index: 100;
+    }
+
+    .cookie-banner a {
+      color: white;
+      text-decoration: underline;
+      margin-right: 1.5rem;
+    }
+
+    .cookie-banner button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cookie-banner button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 900px) {
+      .split-layout {
+        flex-direction: column;
+      }
+
+      .product-info {
+        flex: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .product-title {
+        margin: 2rem 0;
+      }
+
+      .product-image {
+        min-height: 50vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Lamp 2026</div>
+    <nav class="nav-main">
+      <a href="#">Shop</a>
+      <a href="#">Collections</a>
+      <a href="#">Showroom</a>
+    </nav>
+    <nav class="nav-utility">
+      <a href="#">Info</a>
+      <a href="#">Trade</a>
+      <a href="#">Search</a>
+      <a href="#">Sign In</a>
+      <a href="#">Cart (0)</a>
+    </nav>
+  </header>
+
+  <main class="split-layout">
+    <section class="product-info">
+      <p class="intro-line">A tabletop companion to our towering Dome Floor Lamp.</p>
+      <h1 class="product-title">Dome Table Lamp</h1>
+
+      <div class="config-section">
+        <div class="config-row">
+          <span>Shade</span>
+          <select>
+            <option>Tan Clay</option>
+            <option>White</option>
+            <option>Black</option>
+          </select>
+        </div>
+        <div class="config-row">
+          <span>Base</span>
+          <select>
+            <option>Black</option>
+            <option>Brass</option>
+            <option>White</option>
+          </select>
+        </div>
+        <div class="config-row">
+          <span>Wiring</span>
+          <select>
+            <option>Plug-in</option>
+            <option>Hardwired</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="meta-info">
+        <span>Item Number: DO-100002</span>
+        <span>Lead Time: 12 Weeks</span>
+        <span>Est Ship Date: June 10, 2026</span>
+      </div>
+
+      <div class="purchase-row">
+        <div class="quantity-control">
+          <button type="button" aria-label="Decrease quantity">−</button>
+          <span>1</span>
+          <button type="button" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="add-to-cart">
+          <span class="price">$2,500.00</span>
+          <span>Add to Cart</span>
+        </button>
+      </div>
+
+      <div class="product-links">
+        <a href="#">Overview</a>
+        <a href="#">Description</a>
+        <a href="#">Tech Specs + Downloads</a>
+        <a href="#">Shipping & Returns</a>
+      </div>
+    </section>
+
+    <section class="product-image">
+      <img src="assets/lamp.png" alt="Sculptural tiered table lamp with frosted glass shade">
+    </section>
+  </main>
+
+  <div class="cookie-banner" id="cookieBanner">
+    <div>
+      <a href="#">Learn More</a>
+      We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.
+    </div>
+    <button type="button" id="acceptCookies">Accept</button>
+  </div>
+
+  <script>
+    // Quantity controls
+    const qtyDisplay = document.querySelector('.quantity-control span');
+    const minusBtn = document.querySelector('.quantity-control button[aria-label="Decrease quantity"]');
+    const plusBtn = document.querySelector('.quantity-control button[aria-label="Increase quantity"]');
+    let qty = 1;
+
+    minusBtn.addEventListener('click', () => {
+      if (qty > 1) { qty--; qtyDisplay.textContent = qty; }
+    });
+    plusBtn.addEventListener('click', () => {
+      qty++; qtyDisplay.textContent = qty;
+    });
+
+    // Cookie banner
+    document.getElementById('acceptCookies').addEventListener('click', () => {
+      document.getElementById('cookieBanner').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
